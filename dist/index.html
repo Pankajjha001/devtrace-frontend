@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DevTrace is a lightweight, zero-configuration performance and error tracing dashboard for indie developers. Capture errors in real-time.">
+  <title>DevTrace — Production Tracing for Indie Developers</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <script type="module" crossorigin src="/assets/index-gBavTO0R.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BXTOyj4R.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Glow Background Accents -->
+  <div class="glow-bg glow-bg-primary"></div>
+  <div class="glow-bg glow-bg-secondary"></div>
+
+  <!-- Header Section -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">▲</span>
+        <span class="logo-text">DevTrace</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#demo-heading" class="nav-link">Product</a>
+        <a href="#features-heading" class="nav-link">Features</a>
+        <a href="#integration-heading" class="nav-link">Docs</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#integration-heading" class="btn btn-secondary nav-btn">Sign In</a>
+        <a href="#integration-heading" class="btn btn-primary nav-btn">Start Free</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Collapsible Menu Overlay -->
+  <div class="mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-content">
+      <a href="#demo-heading" class="mobile-nav-link">Product</a>
+      <a href="#features-heading" class="mobile-nav-link">Features</a>
+      <a href="#integration-heading" class="mobile-nav-link">Docs</a>
+      <div class="mobile-actions">
+        <a href="#integration-heading" class="btn btn-secondary">Sign In</a>
+        <a href="#integration-heading" class="btn btn-primary">Start Free</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-container">
+        <span class="hero-badge">Now Open Source - v1.2</span>
+        <h1 class="hero-title">Production Tracing That Doesn't Require a Degree in DevOps</h1>
+        <p class="hero-subtitle">
+          DevTrace captures frontend bugs, API performance bottlenecks, and user event streams in real time. No enterprise bloat. No complex setup. Just clean, developer-focused observability.
+        </p>
+        <div class="hero-actions">
+          <div class="cta-input-group">
+            <span class="cta-input-icon">$</span>
+            <input type="text" class="cta-input" placeholder="npm i devtrace-agent" readonly id="cta-install-cmd">
+            <button class="btn btn-primary cta-btn" id="cta-copy-btn">
+              <span id="cta-btn-text">Copy Install</span>
+            </button>
+          </div>
+          <a href="#demo-heading" class="btn btn-outline">Explore live demo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Show the Product (Interactive Demo & Live Latency Simulation) -->
+    <section class="demo-section" id="demo-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="demo-heading" class="section-title">See DevTrace in Action</h2>
+          <p class="section-subtitle">
+            Experience our sub-second latency reporting. Tap "Simulate Event" below to trigger mock workloads and watch how logs and traces update instantly on the dashboard.
+          </p>
+        </div>
+
+        <div class="demo-controls">
+          <button class="btn btn-success-light" id="btn-simulate-ok">
+            <span class="btn-dot bg-success"></span> Simulate Healthy Request
+          </button>
+          <button class="btn btn-danger-light" id="btn-simulate-error">
+            <span class="btn-dot bg-danger"></span> Inject Api Error (500)
+          </button>
+          <button class="btn btn-warning-light" id="btn-simulate-slow">
+            <span class="btn-dot bg-warning"></span> Inject Slow Route (3.4s)
+          </button>
+        </div>
+
+        <!-- Simulated Dashboard Frame -->
+        <div class="dashboard-frame">
+          <div class="dashboard-header">
+            <div class="dash-mac-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <div class="dash-title">devtrace.cloud/org-main/dashboard</div>
+            <div class="dash-conn">
+              <span class="conn-status pulse" id="dashboard-connection-dot"></span>
+              <span class="conn-text" id="dashboard-connection-text">Live: Processing events</span>
+            </div>
+          </div>
+
+          <div class="dashboard-sidebar">
+            <div class="sidebar-logo">▲ DevTrace</div>
+            <div class="sidebar-menu">
+              <div class="menu-item active"><span class="menu-icon">⚄</span> Streams</div>
+              <div class="menu-item"><span class="menu-icon">〽</span> Metrics</div>
+              <div class="menu-item"><span class="menu-icon">⚛</span> Settings</div>
+            </div>
+          </div>
+
+          <div class="dashboard-body">
+            <!-- Tabs Navigation -->
+            <div class="dash-tabs">
+              <button class="dash-tab active" id="tab-btn-perf" data-tab="tab-perf">
+                <span class="tab-icon">⚡</span> Performance Graph
+              </button>
+              <button class="dash-tab" id="tab-btn-logs" data-tab="tab-logs">
+                <span class="tab-icon">☰</span> Live Error Stream <span class="tab-badge" id="error-badge-count">1</span>
+              </button>
+            </div>
+
+            <!-- Tab Content: API Performance Live SVG Graph -->
+            <div class="tab-content active" id="tab-perf">
+              <div class="graph-header">
+                <div class="graph-title-group">
+                  <h3>Response Latency (ms)</h3>
+                  <span class="graph-live-label">Updates real-time</span>
+                </div>
+                <div class="graph-stats">
+                  <div class="graph-stat-item">
+                    <span class="stat-lbl">avg p95</span>
+                    <span class="stat-val" id="p95-stat-val">120ms</span>
+                  </div>
+                  <div class="graph-stat-item">
+                    <span class="stat-lbl">error rate</span>
+                    <span class="stat-val error-text" id="error-rate-stat-val">0.0%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="graph-container">
+                <svg class="latency-chart" id="latency-chart" viewBox="0 0 600 240" preserveAspectRatio="none">
+                  <!-- Live Latency Polyline path will be generated in main.js -->
+                  <defs>
+                    <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--color-primary)" stop-opacity="0.3"></stop>
+                      <stop offset="100%" stop-color="var(--color-primary)" stop-opacity="0"></stop>
+                    </linearGradient>
+                    <linearGradient id="chart-glow-danger" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--color-danger)" stop-opacity="0.3"></stop>
+                      <stop offset="100%" stop-color="var(--color-danger)" stop-opacity="0"></stop>
+                    </linearGradient>
+                  </defs>
+                  
+                  <!-- Grid Lines -->
+                  <g class="chart-grid">
+                    <line x1="0" y1="40" x2="600" y2="40"></line>
+                    <line x1="0" y1="100" x2="600" y2="100"></line>
+                    <line x1="0" y1="160" x2="600" y2="160"></line>
+                    <line x1="0" y1="220" x2="600" y2="220"></line>
+                  </g>
+                  
+                  <!-- Grid Labels -->
+                  <g class="chart-labels">
+                    <text x="5" y="35">300ms</text>
+                    <text x="5" y="95">200ms</text>
+                    <text x="5" y="155">100ms</text>
+                    <text x="5" y="215">0ms</text>
+                  </g>
+
+                  <!-- Area Path (Shaded region under curve) -->
+                  <path class="chart-area" id="chart-area" d="M 0,220 L 0,220 Z"></path>
+                  
+                  <!-- Line Path -->
+                  <path class="chart-line" id="chart-line" d="M 0,220 Z"></path>
+                  
+                  <!-- Interactive Hover Indicator dot -->
+                  <circle class="chart-indicator" id="chart-indicator" cx="-10" cy="-10" r="5"></circle>
+                </svg>
+                <div class="chart-tooltip" id="chart-tooltip"></div>
+              </div>
+            </div>
+
+            <!-- Tab Content: Live Error Stream -->
+            <div class="tab-content" id="tab-logs">
+              <div class="logs-header">
+                <h3>Live Traced Failures</h3>
+                <span class="panel-desc">Click an error to inspect the stack trace.</span>
+              </div>
+              <div class="logs-list" id="logs-list">
+                <!-- Stack Trace logs list will be dynamically rendered here. Showing one default error -->
+                <div class="log-card severity-danger" data-error-id="default-err">
+                  <div class="log-card-header">
+                    <span class="badge severity-badge bg-danger">500</span>
+                    <span class="log-timestamp">Just now</span>
+                    <span class="log-route">/api/v1/checkout</span>
+                  </div>
+                  <div class="log-title">TypeError: Cannot read properties of undefined (reading 'price_cents')</div>
+                  
+                  <div class="log-collapsed-content">
+                    <div class="log-details-grid">
+                      <div><strong>Host:</strong> production-k8s-node-2</div>
+                      <div><strong>User ID:</strong> user_9081a3</div>
+                      <div><strong>IP:</strong> 188.42.10.23</div>
+                      <div><strong>Browser:</strong> Chrome v121.2</div>
+                    </div>
+                    <div class="stack-trace-header">Stack Trace:</div>
+                    <div class="stack-trace-container">
+                      <div class="stack-line highlight"><span class="line-num">142</span> <span class="line-code">const amount = cart.items.total.price_cents;</span> <span class="code-comment">&lt;-- TypeError here</span></div>
+                      <div class="stack-line"><span class="line-num">141</span> <span class="line-code">const cart = await getActiveCart(req.session.id);</span></div>
+                      <div class="stack-line"><span class="line-num">120</span> <span class="line-code">async function handleCheckout(req, res) {</span></div>
+                      <div class="stack-line"><span class="line-num">89</span> <span class="line-code">router.post('/checkout', handleCheckout);</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid (Honest developer copy) -->
+    <section class="features-section" id="features-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="features-heading" class="section-title">Under the Hood</h2>
+          <p class="section-subtitle">No features bloat. Just the tools you need to troubleshoot, debug, and monitor without slowing down your production servers.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <!-- Lightweight / performance icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-2 2.5h3L12 7"/><path d="M10 14v-3"/><path d="M14 14v-3"/><path d="M18 14v-3"/><path d="M6 14v-3"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
+            </div>
+            <h3>Sub-2KB Script</h3>
+            <p>Our tracing agent is written in pure, optimized ES6 JavaScript. No external dependencies, completely unblocking main page rendering thread speeds.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <!-- Shield / PII protection icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Automatic PII Masking</h3>
+            <p>Passwords, credit card hashes, and private names never leave the client browser. Local state regex filters sanitize inputs before transport.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <!-- Webhook / notification icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <h3>Simple Webhooks</h3>
+            <p>Route notifications directly to Discord, Slack, Telegram, or any custom API endpoint. Zero configuration required to notify your dev team channels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Integration Snippet -->
+    <section class="integration-section" id="integration-section">
+      <div class="container">
+        <div class="integration-widget-layout">
+          <div class="integration-info">
+            <h2 id="integration-heading" class="section-title">Integrates in Moments</h2>
+            <p class="section-subtitle">
+              Choose your framework to update the setup command. Initialize the agent and run your first server check immediately.
+            </p>
+            <div class="framework-selectors">
+              <button class="framework-btn active" data-framework="react">React / Next.js</button>
+              <button class="framework-btn" data-framework="node">Node.js Express</button>
+              <button class="framework-btn" data-framework="go">Go HTTP</button>
+            </div>
+            
+            <!-- Dynamic Terminal Simulator -->
+            <div class="terminal-box">
+              <div class="terminal-header">
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-dot"></span>
+                <span class="term-title">terminal</span>
+              </div>
+              <div class="terminal-body" id="terminal-body">
+                <div class="term-line prompt">npm install devtrace-agent</div>
+                <div class="term-line success">✓ Installed devtrace-agent@1.2.4 (2.3s)</div>
+                <div class="term-line prompt">node --require=devtrace-agent/init server.js</div>
+                <div class="term-line system pulse-text" id="terminal-pulse">⚡ Waiting for heartbeat...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Code Snippet Box -->
+          <div class="code-editor-box">
+            <div class="editor-header">
+              <span class="editor-tab active">app.js</span>
+              <span class="editor-copied-text" id="editor-copy-alert">Copied!</span>
+              <button class="editor-copy-btn" id="editor-copy-btn" aria-label="Copy code">Copy</button>
+            </div>
+            <pre class="editor-body"><code id="code-snippet-element">// Step 1: Initialize the tracking agent
+import { devTrace } from 'devtrace-agent';
+
+devTrace.init({
+  dsn: "https://agent.devtrace.cloud/f981z201",
+  environment: "production"
+});
+
+// Step 2: Live errors will now map straight to your stream console dashboard.</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">▲</span>
+          <span class="logo-text">DevTrace</span>
+        </div>
+        <p>Telemetry and performance observability for indie developers.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#demo-heading">Visual Demo</a>
+          <a href="#features-heading">Architecture</a>
+          <a href="#integration-heading">Integrations</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="#">SDK Guide</a>
+          <a href="#">CLI Docs</a>
+          <a href="#">GitHub Repo</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span class="footer-copy">&copy; 2026 Acdyon Technologies DevTrace. All rights reserved. Built for engineering assessment.</span>
+    </div>
+  </footer>
+
+  <!-- Application Bundle -->
+</body>
+</html>
